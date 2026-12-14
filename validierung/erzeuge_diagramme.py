@@ -157,6 +157,8 @@ def schreibe_manifest() -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
+    global QUELLEN, AUSGABE, MANIFEST
+    parser.add_argument("--en", action="store_true", help="Englische Diagramme erzeugen.")
     parser.add_argument("--plantuml-jar", type=Path, help="Pfad zur geprüften PlantUML-JAR.")
     parser.add_argument(
         "--werkzeug-herunterladen",
@@ -165,7 +167,12 @@ def main() -> int:
     )
     argumente = parser.parse_args()
     katalog = json.loads((WURZEL / 'katalog/ki-it-sicherheitskatalog.oscal.json').read_text(encoding='utf-8'))
-    (QUELLEN / 'risikomatrix.puml').write_text(risikomatrix_quelle(katalog), encoding='utf-8', newline='\n')
+    if argumente.en:
+        QUELLEN = WURZEL / 'en/diagrams'
+        AUSGABE = WURZEL / 'en/media'
+        MANIFEST = QUELLEN / 'manifest.json'
+    else:
+        (QUELLEN / 'risikomatrix.puml').write_text(risikomatrix_quelle(katalog), encoding='utf-8', newline='\n')
 
     if argumente.plantuml_jar:
         jar = geprüfte_jar(argumente.plantuml_jar.expanduser().resolve())

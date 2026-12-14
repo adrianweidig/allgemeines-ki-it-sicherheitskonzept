@@ -1,25 +1,8 @@
-# Veröffentlichungsprozess
+# Veröffentlichungsentscheidung vom 14.12.2026
 
-## Bootstrap
+Der Maintainer hat die zweisprachige Abschlussausgabe beauftragt. Die erste stabile Ausgabe erhält Version 1.0.0 und den Git-Tag `v1.0.0`. Die Versionsnummer gilt gemeinsam für Konzept, Anlage, Kataloge und Register. Sie kennzeichnet den Dokumentstand und keine Freigabe einer konkreten Umgebung.
 
-Der Bootstrap initialisiert das private Repository auf `main`, enthält keine Tags und erzeugt kein GitHub Release. Die erste gemeinsame fachliche Fassung aus OSCAL-Katalog, DOCX und PDF trägt `0.1.0`.
-
-## Fachliche Fassung
-
-1. Quellen und Wiedervorlagen prüfen.
-2. Normative Änderungen im OSCAL-Katalog bearbeiten.
-3. Quellenregister und Zuordnungen aktualisieren.
-4. PlantUML-Abbildungen und DOCX aus dem abgestimmten Bestand erzeugen.
-5. Das Word-Inhaltsverzeichnis und alle Seitenfelder aktualisieren, das DOCX speichern und daraus das PDF erzeugen.
-6. Automatisierte und manuelle Prüfungen vollständig durchführen.
-7. Versionsgleichheit und Prüfsummen festhalten.
-8. Änderungen in `CHANGELOG.md` dokumentieren.
-9. Über Pull Request und fachliche Überprüfung nach `main` übernehmen.
-
-## Actions-Artefakt
-
-Jeder Push auf `main` erzeugt ein Commit-genaues ZIP und Veröffentlichungsnotizen. Der Dateiname enthält Repository, Branch und kurze Commit-SHA. `git archive` schließt `.git`, ignorierte lokale Eingaben und temporäre Arbeitsdaten aus.
-
-## Spätere Releases
-
-Tags und GitHub Releases werden erst nach dokumentierter Maintainer-Entscheidung eingesetzt. Vorher sind Versionsschema, Signaturverfahren, Aufbewahrung, Freigaberollen und Rücknahmeprozess festzulegen.
+1. Lokale [Prüfungen](CI_CD.md) durchführen, [Prüfgrenzen](PRÜFPROTOKOLL-1.0.0.md) und Änderungen dokumentieren. Eine unabhängige fachliche Abnahme einer Organisation ist davon getrennt.
+2. Der Maintainer oder die beauftragte Person veröffentlicht den geprüften Commit. Das ZIP enthält die zur Nutzung vorgesehenen Dateien beider Sprachen aus Git. GitHub stellt den vollständigen Quellstand separat bereit. SHA-256 sichert den Dateivergleich. Tag und Paket tragen keine gesonderte kryptografische Herausgebersignatur.
+3. Tag und Release während der Pflegepause unverändert aufbewahren. Bei einem erheblichen Fehler die betroffene Ausgabe kennzeichnen und gegebenenfalls zurückziehen. Ersatz nur mit neuer Versionsnummer, Änderungsvermerk und neuer Freigabe veröffentlichen.
+4. Nach Veröffentlichung die beiden Workflows und die geplanten Dependabot-Updates aus dem Hauptzweig entfernen und Actions deaktivieren. Historie, Sichtbarkeit und Rechte bleiben erhalten. Eine Wiederaufnahme erfordert eine neue Entscheidung.

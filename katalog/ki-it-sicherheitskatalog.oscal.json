@@ -1,12 +1,12 @@
 {
   "$schema": "../schemata/oscal-1.1.3/oscal_catalog_schema.json",
   "catalog": {
-    "uuid": "39cd5d2b-7dbe-423e-b500-a35b636882e6",
+    "uuid": "77ef2569-b822-4670-88a0-1c5bbe0766cc",
     "metadata": {
       "title": "Allgemeiner KI-Informationssicherheitskatalog – Air-Gap und Cloud",
       "published": "2026-09-02T00:00:00+02:00",
-      "last-modified": "2026-10-06T07:55:10+00:00",
-      "version": "0.4.0",
+      "last-modified": "2026-12-14T01:09:51+00:00",
+      "version": "1.0.0",
       "oscal-version": "1.1.3",
       "props": [
         {
@@ -2446,7 +2446,7 @@
               {
                 "href": "#7353551e-25ec-5bc5-8aa2-dd855684c407",
                 "rel": "reference",
-                "text": "[Q-OPENWEBUI-002] Authentication und API endpoints"
+                "text": "[Q-OPENWEBUI-002] Sign in and API keys"
               },
               {
                 "href": "#2d875bf4-6d55-554f-a746-b2613297ea71",
@@ -2474,7 +2474,7 @@
               {
                 "id": "ki-api-001-source",
                 "name": "source",
-                "prose": "[Q-OLLAMA-001], Local access; [Q-VLLM-001], Security und API server; [Q-OPENWEBUI-002], Authentication und API endpoints; [Q-BSI-001], S. 12.",
+                "prose": "[Q-OLLAMA-001], Local access; [Q-VLLM-001], Security und API server; [Q-OPENWEBUI-002], Sign in and API keys; [Q-BSI-001], S. 12.",
                 "ns": "https://github.com/adrianweidig/allgemeines-ki-it-sicherheitskonzept/ns/oscal"
               }
             ]
@@ -5810,7 +5810,7 @@
             },
             {
               "name": "wiedervorlage-am",
-              "value": "2026-12-01",
+              "value": "2027-03-14",
               "ns": "https://github.com/adrianweidig/allgemeines-ki-it-sicherheitskonzept/ns/oscal"
             }
           ],
@@ -6080,7 +6080,7 @@
             },
             {
               "name": "wiedervorlage-am",
-              "value": "2026-12-01",
+              "value": "2027-03-14",
               "ns": "https://github.com/adrianweidig/allgemeines-ki-it-sicherheitskonzept/ns/oscal"
             }
           ],
@@ -6125,7 +6125,7 @@
             },
             {
               "name": "wiedervorlage-am",
-              "value": "2026-12-01",
+              "value": "2027-03-14",
               "ns": "https://github.com/adrianweidig/allgemeines-ki-it-sicherheitskonzept/ns/oscal"
             }
           ],
@@ -6170,7 +6170,7 @@
             },
             {
               "name": "wiedervorlage-am",
-              "value": "2026-12-01",
+              "value": "2027-03-14",
               "ns": "https://github.com/adrianweidig/allgemeines-ki-it-sicherheitskonzept/ns/oscal"
             }
           ],
@@ -6215,7 +6215,7 @@
             },
             {
               "name": "wiedervorlage-am",
-              "value": "2026-12-01",
+              "value": "2027-03-14",
               "ns": "https://github.com/adrianweidig/allgemeines-ki-it-sicherheitskonzept/ns/oscal"
             }
           ],
@@ -6260,7 +6260,7 @@
             },
             {
               "name": "wiedervorlage-am",
-              "value": "2026-12-01",
+              "value": "2027-03-14",
               "ns": "https://github.com/adrianweidig/allgemeines-ki-it-sicherheitskonzept/ns/oscal"
             }
           ],
@@ -6305,7 +6305,7 @@
             },
             {
               "name": "wiedervorlage-am",
-              "value": "2026-12-01",
+              "value": "2027-03-14",
               "ns": "https://github.com/adrianweidig/allgemeines-ki-it-sicherheitskonzept/ns/oscal"
             }
           ],
@@ -6350,7 +6350,7 @@
             },
             {
               "name": "wiedervorlage-am",
-              "value": "2026-12-01",
+              "value": "2027-03-14",
               "ns": "https://github.com/adrianweidig/allgemeines-ki-it-sicherheitskonzept/ns/oscal"
             }
           ],
@@ -6395,7 +6395,7 @@
             },
             {
               "name": "wiedervorlage-am",
-              "value": "2026-12-01",
+              "value": "2027-03-14",
               "ns": "https://github.com/adrianweidig/allgemeines-ki-it-sicherheitskonzept/ns/oscal"
             }
           ],
@@ -6440,7 +6440,7 @@
             },
             {
               "name": "wiedervorlage-am",
-              "value": "2026-12-01",
+              "value": "2027-03-14",
               "ns": "https://github.com/adrianweidig/allgemeines-ki-it-sicherheitskonzept/ns/oscal"
             }
           ],
@@ -6485,7 +6485,7 @@
             },
             {
               "name": "wiedervorlage-am",
-              "value": "2026-12-01",
+              "value": "2027-03-14",
               "ns": "https://github.com/adrianweidig/allgemeines-ki-it-sicherheitskonzept/ns/oscal"
             }
           ],
@@ -6530,7 +6530,7 @@
             },
             {
               "name": "wiedervorlage-am",
-              "value": "2026-12-01",
+              "value": "2027-03-14",
               "ns": "https://github.com/adrianweidig/allgemeines-ki-it-sicherheitskonzept/ns/oscal"
             }
           ],
@@ -6545,7 +6545,7 @@
         },
         {
           "uuid": "7353551e-25ec-5bc5-8aa2-dd855684c407",
-          "title": "[Q-OPENWEBUI-002] API Endpoints",
+          "title": "[Q-OPENWEBUI-002] Users & Auth",
           "description": "Authentisierung der lokalen Chat-Oberfläche",
           "props": [
             {
@@ -6560,12 +6560,12 @@
             },
             {
               "name": "stand",
-              "value": "Abrufstand 02.09.2026",
+              "value": "Abrufstand 14.12.2026",
               "ns": "https://github.com/adrianweidig/allgemeines-ki-it-sicherheitskonzept/ns/oscal"
             },
             {
               "name": "abrufdatum",
-              "value": "2026-09-02",
+              "value": "2026-12-14",
               "ns": "https://github.com/adrianweidig/allgemeines-ki-it-sicherheitskonzept/ns/oscal"
             },
             {
@@ -6575,16 +6575,16 @@
             },
             {
               "name": "wiedervorlage-am",
-              "value": "2026-12-01",
+              "value": "2027-03-14",
               "ns": "https://github.com/adrianweidig/allgemeines-ki-it-sicherheitskonzept/ns/oscal"
             }
           ],
           "citation": {
-            "text": "Open WebUI: API Endpoints, Online-Dokumentation, Abrufstand 02.09.2026, Authentication und API endpoints, https://docs.openwebui.com/reference/api-endpoints/, abgerufen am 02.09.2026."
+            "text": "Open WebUI: Users & Auth, Online-Dokumentation, Abrufstand 14.12.2026, Sign in and API keys, https://docs.openwebui.com/reference/api/users, abgerufen am 14.12.2026."
           },
           "rlinks": [
             {
-              "href": "https://docs.openwebui.com/reference/api-endpoints/"
+              "href": "https://docs.openwebui.com/reference/api/users"
             }
           ]
         },
@@ -6665,7 +6665,7 @@
             },
             {
               "name": "wiedervorlage-am",
-              "value": "2026-12-01",
+              "value": "2027-03-14",
               "ns": "https://github.com/adrianweidig/allgemeines-ki-it-sicherheitskonzept/ns/oscal"
             }
           ],
@@ -6755,7 +6755,7 @@
             },
             {
               "name": "wiedervorlage-am",
-              "value": "2026-12-01",
+              "value": "2027-03-14",
               "ns": "https://github.com/adrianweidig/allgemeines-ki-it-sicherheitskonzept/ns/oscal"
             }
           ],
@@ -6800,7 +6800,7 @@
             },
             {
               "name": "wiedervorlage-am",
-              "value": "2026-12-01",
+              "value": "2027-03-14",
               "ns": "https://github.com/adrianweidig/allgemeines-ki-it-sicherheitskonzept/ns/oscal"
             }
           ],
@@ -6845,7 +6845,7 @@
             },
             {
               "name": "wiedervorlage-am",
-              "value": "2026-12-01",
+              "value": "2027-03-14",
               "ns": "https://github.com/adrianweidig/allgemeines-ki-it-sicherheitskonzept/ns/oscal"
             }
           ],
@@ -6890,7 +6890,7 @@
             },
             {
               "name": "wiedervorlage-am",
-              "value": "2026-12-01",
+              "value": "2027-03-14",
               "ns": "https://github.com/adrianweidig/allgemeines-ki-it-sicherheitskonzept/ns/oscal"
             }
           ],
@@ -6935,7 +6935,7 @@
             },
             {
               "name": "wiedervorlage-am",
-              "value": "2026-12-01",
+              "value": "2027-01-14",
               "ns": "https://github.com/adrianweidig/allgemeines-ki-it-sicherheitskonzept/ns/oscal"
             }
           ],
@@ -6980,7 +6980,7 @@
             },
             {
               "name": "wiedervorlage-am",
-              "value": "2026-12-01",
+              "value": "2027-01-14",
               "ns": "https://github.com/adrianweidig/allgemeines-ki-it-sicherheitskonzept/ns/oscal"
             }
           ],
@@ -7025,7 +7025,7 @@
             },
             {
               "name": "wiedervorlage-am",
-              "value": "2026-12-01",
+              "value": "2027-01-14",
               "ns": "https://github.com/adrianweidig/allgemeines-ki-it-sicherheitskonzept/ns/oscal"
             }
           ],
@@ -7070,7 +7070,7 @@
             },
             {
               "name": "wiedervorlage-am",
-              "value": "2026-12-01",
+              "value": "2027-01-14",
               "ns": "https://github.com/adrianweidig/allgemeines-ki-it-sicherheitskonzept/ns/oscal"
             }
           ],
@@ -7115,7 +7115,7 @@
             },
             {
               "name": "wiedervorlage-am",
-              "value": "2026-12-01",
+              "value": "2027-01-14",
               "ns": "https://github.com/adrianweidig/allgemeines-ki-it-sicherheitskonzept/ns/oscal"
             }
           ],
@@ -7160,7 +7160,7 @@
             },
             {
               "name": "wiedervorlage-am",
-              "value": "2026-12-01",
+              "value": "2027-01-14",
               "ns": "https://github.com/adrianweidig/allgemeines-ki-it-sicherheitskonzept/ns/oscal"
             }
           ],
@@ -7205,7 +7205,7 @@
             },
             {
               "name": "wiedervorlage-am",
-              "value": "2026-12-01",
+              "value": "2027-01-14",
               "ns": "https://github.com/adrianweidig/allgemeines-ki-it-sicherheitskonzept/ns/oscal"
             }
           ],
@@ -7250,7 +7250,7 @@
             },
             {
               "name": "wiedervorlage-am",
-              "value": "2026-12-01",
+              "value": "2027-01-14",
               "ns": "https://github.com/adrianweidig/allgemeines-ki-it-sicherheitskonzept/ns/oscal"
             }
           ],

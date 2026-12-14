@@ -267,6 +267,8 @@ def begriffsdefinition(container, begriff, bedeutung):
 
 def füge_abbildung_hinzu(doc, pfad, beschriftung, alternativtext, *, breite_cm=16.0):
     """Fügt eine ausschließlich inline platzierte, barrierearme Abbildung ein."""
+    if doc.core_properties.language == 'en-GB':
+        pfad = WURZEL / 'en/media' / pfad.name
     if not pfad.is_file():
         raise FileNotFoundError(f"Abbildung fehlt: {pfad}")
     absatz = doc.add_paragraph()
@@ -858,9 +860,32 @@ def kapitel_eins_bis_acht(doc, kennzeichnung, quellen_nach_id, katalog):
         doc.add_paragraph('Zugeordnete Maßnahmen: '+', '.join(l['href'][1:].upper() for l in risk['links'])+'.')
 
 
-def erzeuge_docx(ziel, *, belehrung=False):
+def englische_fassung(doc, belehrung):
+    """Localise the shared template before Word builds the table of contents."""
+    strings = lade_json(WURZEL / 'en/document-text.json')
+    props = doc.core_properties
+    props.title = strings[props.title]
+    props.subject = 'AI use at work' if belehrung else strings[ÖFFENTLICH]
+    props.keywords = 'AI security, air gap, cloud inference, RAG, AI agents, OSCAL'
+    for root in (doc._element, doc.sections[0].header._element, doc.sections[0].footer._element):
+        for node in root.xpath('.//w:t'):
+            text = node.text or ''
+            key = text.strip()
+            if key in strings:
+                node.text = text.replace(key, strings[key])
+            elif key.startswith('Zugeordnete Maßnahmen:'):
+                node.text = text.replace('Zugeordnete Maßnahmen:', 'Related controls:')
+    for lang in doc.styles.element.xpath('.//w:lang'):
+        lang.set(qn('w:val'), 'en-GB')
+    for number, shape in enumerate(doc.inline_shapes, 1):
+        details = shape._inline.docPr
+        details.set('descr', strings[details.get('descr')])
+        details.set('title', f'Figure {number}')
+
+
+def erzeuge_docx(ziel, *, belehrung=False, englisch=False):
     ziel=Path(ziel).resolve()
-    katalog=lade_json(KATALOG_PFAD)
+    katalog=lade_json(WURZEL/'en/ai-security-catalog.oscal.json' if englisch else KATALOG_PFAD)
     register=lade_json(REGISTER_PFAD)
     status=lade_json(STATUS_PFAD)
     if status != {'dokumentstatus':'ÖFFENTLICH', 'organisationsspezifisch':False,
@@ -869,6 +894,8 @@ def erzeuge_docx(ziel, *, belehrung=False):
         raise SystemExit('Dokumenterzeugung abgebrochen: dieser Generator erzeugt nur die öffentliche Referenz ohne aktivierte Inferenz oder Training.')
     version=katalog['catalog']['metadata']['version']
     doc=Document()
+    if englisch:
+        doc.core_properties.language = 'en-GB'
     richte_stile_ein(doc)
     richte_seiten_ein(doc,version,belehrung=belehrung)
     doc.core_properties.title=BELEHRUNG_TITEL if belehrung else DOKUMENTTITEL
@@ -901,7 +928,9 @@ def erzeuge_docx(ziel, *, belehrung=False):
         kapitel_eins_bis_acht(doc,ÖFFENTLICH,{q['id']:q for q in register['quellen']},katalog)
         kapitel_neun(doc,katalog,{q['oscal_uuid']:q for q in register['quellen']})
         kapitel_zehn_bis_dreizehn(doc,katalog)
-        kapitel_vierzehn(doc,register)
+        kapitel_vierzehn(doc,register,englisch)
+    if englisch:
+        englische_fassung(doc, belehrung)
     ziel.parent.mkdir(parents=True,exist_ok=True)
     doc.save(ziel)
     print('DOCX erzeugt:',ziel)
@@ -943,7 +972,7 @@ def kapitel_neun(doc, katalog, quellen_nach_uuid):
                 q = quellen_nach_uuid[link["href"][1:]]
                 fundstelle = link["text"].split("] ", 1)[1]
                 # Präzise Seiten-/Abschnittsangaben, längere Webtitel nur im Verzeichnis.
-                kurz = fundstelle if re.match(r"^(S\.|§|Art\.|Abschnitt |Kapitel )", fundstelle) and len(fundstelle) <= 100 else None
+                kurz = fundstelle if re.match(r"^(S\.|p\.|§|Art\.|Abschnitt |Kapitel |Ch\.|Sections )", fundstelle) and len(fundstelle) <= 100 else None
                 quellenverweis(quelle_p, q, kurz)
             unterdrücke_silbentrennung(quelle_p)
 
@@ -1000,9 +1029,11 @@ def kapitel_zehn_bis_dreizehn(doc, katalog):
     formatiere_tabelle(t, [1250, 3050, 2000, 2622], zentrierte_spalten={0})
 
 
-def kapitel_vierzehn(doc, register):
+def kapitel_vierzehn(doc, register, englisch=False):
     add_heading(doc, "14 Verzeichnisse", 1)
     add_heading(doc, "14.1 Quellenverzeichnis", 2)
+    if englisch:
+        quellen_en = lade_json(WURZEL / 'en/sources.json')['sources']
     for quelle in register["quellen"]:
         p = doc.add_paragraph()
         setze_absatzformat(p, danach=7)
@@ -1015,6 +1046,17 @@ def kapitel_vierzehn(doc, register):
         ende = OxmlElement("w:bookmarkEnd")
         ende.set(qn("w:id"), str(quelle["_nummer"]))
         p._p.append(ende)
+        if englisch:
+            eintrag = quelle['_nummer'] - 1
+            q = quellen_en[eintrag]
+            assert q['id'] == quelle['id']
+            p.add_run(f"{q['publisher']}: {q['title']}. {q['edition']}. ")
+            if not q['date'].startswith('Accessed'):
+                p.add_run(q['date'] + '. ')
+            hyperlink(p, 'Public source', q['url'])
+            p.add_run(f". Accessed {q['accessed']}.")
+            unterdrücke_silbentrennung(p)
+            continue
         p.add_run(f"{quelle['herausgeber']}: {quelle['titel']}. ")
         if quelle['fassung'] != 'Dokumentation zum Abrufstand':
             p.add_run(f"{quelle['fassung']}. ")
@@ -1170,7 +1212,13 @@ def ergänze_belehrungsformular(pdf_pfad):
     if not pdf_pfad.is_relative_to(WURZEL):
         raise ValueError("Das Formular muss im Projektverzeichnis bleiben.")
     reader = PdfReader(pdf_pfad)
-    if reader.metadata.title != BELEHRUNG_TITEL or reader.get_fields():
+    felddaten = BELEHRUNG_FELDER
+    texte = lade_json(WURZEL / 'en/document-text.json')
+    if reader.metadata.title == texte[BELEHRUNG_TITEL]:
+        felddaten = [(key, texte[label], height) for key, label, height in BELEHRUNG_FELDER]
+    elif reader.metadata.title != BELEHRUNG_TITEL:
+        raise ValueError("Unbekannter Titel der Nutzerbelehrung.")
+    if reader.get_fields():
         raise ValueError("Erwartet wird ein unbefüllter Word-Export der Nutzerbelehrung ohne Formularfelder.")
     writer = PdfWriter(clone_from=reader)
     felder = ArrayObject()
@@ -1196,7 +1244,7 @@ def ergänze_belehrungsformular(pdf_pfad):
         for (y, _), teile in fragmente.items():
             teile.sort(key=lambda t: t[0])
             zeilen.append((" ".join("".join(t for _, t in teile).split()), seite, teile[0][0], y))
-    for feldname, beschriftung, höhe in BELEHRUNG_FELDER:
+    for feldname, beschriftung, höhe in felddaten:
         treffer = [(seite, x, y) for text, seite, x, y in zeilen if text == beschriftung]
         if len(treffer) != 1:
             raise ValueError(f"Formularbeschriftung nicht eindeutig gefunden: {beschriftung}")
@@ -1273,6 +1321,7 @@ def main():
     modus.add_argument("--belehrung-formular", type=Path, metavar="PDF", help="Word-Export der Anlage um ausfüllbare Felder und Signaturfeld ergänzen.")
     modus.add_argument("--pruefe-pdf-zielschutz", type=Path, metavar="PDF", help="Vorhandenes PDF-Ziel auf Befüllung, Signatur und Schutz prüfen.")
     befehle.add_argument("--ziel", type=Path, help="Zielpfad des DOCX-Masterdokuments.")
+    befehle.add_argument("--en", action="store_true", help="Englische Fassung erzeugen.")
     argumente = befehle.parse_args()
     if argumente.belehrung_formular:
         ergänze_belehrungsformular(argumente.belehrung_formular)
@@ -1280,9 +1329,12 @@ def main():
     if argumente.pruefe_pdf_zielschutz:
         prüfe_pdf_zielschutz(argumente.pruefe_pdf_zielschutz)
         return
-    ziel = argumente.ziel or (BELEHRUNG_ZIEL if argumente.belehrung else ZIEL)
+    standard = BELEHRUNG_ZIEL if argumente.belehrung else ZIEL
+    if argumente.en:
+        standard = WURZEL / 'en' / ('annex-1-user-briefing.docx' if argumente.belehrung else 'ai-information-security-concept.docx')
+    ziel = argumente.ziel or standard
     ziel = ziel if ziel.is_absolute() else WURZEL / ziel
-    erzeuge_docx(ziel, belehrung=argumente.belehrung)
+    erzeuge_docx(ziel, belehrung=argumente.belehrung, englisch=argumente.en)
 
 if __name__ == '__main__':
     main()

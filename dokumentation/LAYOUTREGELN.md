@@ -170,3 +170,7 @@ Eine Dokumentdatei darf nicht manuell so verändert werden, dass sie vom Generat
 Kontrollen werden als Festlegung und Betrieb und Anwendung gesetzt. Methodische Herleitungen und Steuermerkmale bleiben im Katalog. Quellenfußnoten entfallen zugunsten verlinkter Nummern. Kapitel fließen fortlaufend. Nur Deckblatt, Vorwort, Dokumentenlenkung, Inhaltsverzeichnis und Beginn des Haupttexts erhalten feste Umbrüche. TOC-Ebene 1 verwendet 1 pt davor und danach, Ebene 2 jeweils 0 pt.
 
 Die Nutzerbelehrung verwendet neutrale schwarze Überschriften, keine Schutzklassifikation und keine Autorennennung. Drei Textfelder und ein digitales Signaturfeld werden nach dem Word-Export ergänzt. Formularbeschriftungen und Eingabeflächen bleiben zusammen. Die Anlage umfasst höchstens zwei Seiten.
+
+## Sprachfassungen ab 1.0.0
+
+Die deutsche Fassung bleibt bei de-DE. Die englische Übersetzung verwendet en-GB, englische Feldbeschriftungen, Alternativtexte und Seitenangaben. Unverändert bleiben der Satzspiegel, die Dokumentstruktur, stabile Kennungen und die Originaltitel im Quellenverzeichnis. Die gemeinsame Matrix enthält die Skala. Seit der Trennung der beiden Szenarien stehen die einzelnen Kennungen mit beiden Wertepaaren in Kapitel 8.3.

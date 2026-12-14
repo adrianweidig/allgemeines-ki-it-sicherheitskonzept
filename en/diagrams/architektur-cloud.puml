@@ -1,0 +1,37 @@
+@startuml
+skinparam dpi 180
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #17324D
+skinparam ArrowColor #536D82
+skinparam ArrowFontSize 12
+skinparam ArrowThickness 1.5
+skinparam roundCorner 12
+skinparam nodesep 24
+skinparam ranksep 26
+skinparam rectangle {
+  BackgroundColor #F2F6FA
+  BorderColor #738A9E
+}
+skinparam package {
+  BackgroundColor #F7FAFC
+  BorderColor #738A9E
+}
+package "Internal responsibility" {
+ rectangle "<b>Chat and project assistant</b>\nUser permissions and action approvals" as app
+ rectangle "<b>Documents and retrieval</b>\nInternal processing\nCheck current permissions" as daten
+ rectangle "<b>Approved AI access</b>\nRestrict destinations and data\nInclude follow-up requests" as zugang #E5F3F1
+ daten -right-> app : selected excerpts
+ app -down-> zugang
+}
+package "Approved provider" {
+ rectangle "<b>Cloud model</b>\nApproved processing scope\nDefined retention purposes and deletion\nNo training on customer content" as model #EAF2F8
+}
+zugang <-down-> model : Approved request / result
+note bottom of model
+No direct access to internal collections
+No provider-operated tools
+end note
+@enduml

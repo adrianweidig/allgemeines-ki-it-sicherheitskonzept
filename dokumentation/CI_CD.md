@@ -1,38 +1,38 @@
-# Validierung und Veröffentlichungsautomatisierung
+# Lokale Prüfung und Dokumenterzeugung
 
-## Validierungsworkflow
+Die Pflege ruht seit dem 14.12.2026. Für den Abschluss wurden die Prüfungen lokal ausgeführt. GitHub Actions und die geplanten Dependabot-Updates entfallen nach dem Release.
 
-Der Workflow `Projekt validieren` läuft bei Pull Requests, bei Pushes auf `main` und manuell. Er verwendet minimale Leseberechtigungen und prüft:
+## Vorhandenen Stand prüfen
 
-- Python-Tests einschließlich negativer Fehlerfälle.
-- Projektstatus und Ausschlussgrenzen.
-- JSON-Syntax, Quellenregister und OSCAL-1.1.3-Schema.
-- Kontroll-IDs, Pflichtteile, Quellenverweise und beide Szenariozuordnungen.
-- Getrennte Air-Gap- und Cloud-Bewertungen aller neun Risiken.
-- Nutzerbelehrung mit höchstens zwei Seiten und gespeicherten Formularwerten.
-- DOCX-/PDF-Öffnung, Version, Status, Kontrollbestand und Textähnlichkeit.
-- Typografie, Absatzabstände, echte Listen, Listeninterpunktion und deutsche Silbentrennung.
-- Feste Tabellengeometrie, ausreichende Zellränder, wiederholte Tabellenköpfe und fehlende exakte Zeilenhöhen.
-- Echtes, gespeichertes Word-Inhaltsverzeichnis mit Ebenen 1 und 2, Punkt-Füllzeichen und aktuellen Seitenzahlen.
-- PAGE- und NUMPAGES-Felder sowie eine korrekte Seitenführung auf jeder PDF-Seite.
-- Acht prüfsummengebundene Fachdiagramme einschließlich Risikoprozess und Risikomatrix.
-- Ausschluss von Redaktionshinweisen, pauschalen Beratungsausschlüssen und vermeidbarem Fachjargon aus dem Sicherheitskonzept.
-- Unerwünschte Ersatzschreibweisen, Platzhalter, Geheimnismuster und unzulässige Konformitätsbehauptungen.
-- Öffentliche Quellenlinks mit differenzierter Behandlung temporärer Sperren.
-- Ausschluss lokaler Eingaben aus Git und Veröffentlichungsarchiv.
+Python 3.12 im Repository verwenden. Die letzte Option ermöglicht die Prüfung eines öffentlichen Checkouts ohne die unveröffentlichten Eingangsdateien. Bei vorhandenen Originalen diese Option weglassen. Für die Netzprüfung zusätzlich `--online` angeben. Fälligkeiten werden am Ausführungstag bewertet.
 
-Da `quellen/lokale-eingaben/` absichtlich nicht im Repository liegt, verwendet der CI-Lauf `--ohne-lokale-eingaben`. Er prüft die registrierten Metadaten und lädt die amtlichen Online-PDFs für den Prüfsummenvergleich; die Existenz und Prüfsumme der lokalen Fassungen wird ausschließlich im vollständigen lokalen Lauf ohne diese Option geprüft.
+```powershell
+python -m pip install -r validierung/anforderungen.txt
+python -m unittest discover -s validierung/testfälle -p "test_*.py"
+python validierung/validiere_projekt.py --streng --ohne-lokale-eingaben
+```
 
-Die Binärdokumente werden vor dem Commit lokal erzeugt. `validierung/aktualisiere_word_felder.ps1` öffnet das generierte DOCX in Microsoft Word, aktualisiert Inhaltsverzeichnis und Seitenfelder, speichert das Masterdokument und erzeugt daraus die PDF-Lesefassung. Der Linux-CI-Lauf verändert diese Artefakte nicht, sondern prüft den gespeicherten Endstand.
+## Bei Änderungen neu erzeugen
 
-## Veröffentlichungsartefakt
+Nur für geänderte Diagramme mit Java 17 oder neuer und dem im Skript verifizierten PlantUML ausführen. Für Englisch `--en` ergänzen.
 
-Der Workflow `Veröffentlichungsartefakt erstellen` läuft bei jedem Push auf `main` und manuell. Er erzeugt mit `git archive` ein ZIP des konkreten Commits mit einem eindeutigen Stammverzeichnis sowie maschinenlesbare Prüfsummen und deutsche Veröffentlichungsnotizen. Es werden keine Tags und keine GitHub Releases erzeugt.
+```powershell
+python validierung/erzeuge_diagramme.py --werkzeug-herunterladen
+```
 
-## Abhängigkeiten
+Im Projektstamm unter Windows mit Microsoft Word ausführen. Das Skript aktualisiert Inhaltsverzeichnis und Seitenfelder und speichert das DOCX vor dem PDF-Export. Nach jedem Schritt bei Fehlern abbrechen. Nur leere Formulare verwenden.
 
-Dependabot prüft GitHub Actions und die fixierten Python-Abhängigkeiten monatlich. Es existiert kein Docker- oder GHCR-Workflow, weil dieses Repository keine Laufzeitkomponente und kein Containerabbild liefert.
+```powershell
+python validierung/erzeuge_dokumente.py
+powershell -NoProfile -File validierung/aktualisiere_word_felder.ps1
+python validierung/erzeuge_dokumente.py --belehrung
+powershell -NoProfile -File validierung/aktualisiere_word_felder.ps1 -OhneInhaltsverzeichnis -DocxPfad konzept/anlage-1-nutzerbelehrung.docx -PdfPfad konzept/anlage-1-nutzerbelehrung.pdf
+python validierung/erzeuge_dokumente.py --belehrung-formular konzept/anlage-1-nutzerbelehrung.pdf
+python validierung/erzeuge_dokumente.py --en
+powershell -NoProfile -File validierung/aktualisiere_word_felder.ps1 -DocxPfad en/ai-information-security-concept.docx -PdfPfad en/ai-information-security-concept.pdf
+python validierung/erzeuge_dokumente.py --en --belehrung
+powershell -NoProfile -File validierung/aktualisiere_word_felder.ps1 -OhneInhaltsverzeichnis -DocxPfad en/annex-1-user-briefing.docx -PdfPfad en/annex-1-user-briefing.pdf
+python validierung/erzeuge_dokumente.py --belehrung-formular en/annex-1-user-briefing.pdf
+```
 
-## Schutz des öffentlichen Referenzbestands
-
-Auf GitHub schlägt jede Fassung mit `organisationsspezifisch: true`, aktivem Training, aktiver Feinabstimmung oder externer Inferenz fehl. Die automatisierte Inhaltssuche ist ein zusätzliches Warnnetz und keine vollständige Klassifizierungsautomatik.
+Die englischen Texte der gemeinsamen Dokumentvorlage stehen in [document-text.json](../en/document-text.json). Festlegungen, Begründungen und Risiken sind im jeweiligen Katalog hinterlegt. Bei Änderungen beide Sprachstände abgleichen und alle betroffenen Seiten und Formularfelder prüfen.

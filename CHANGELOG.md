@@ -1,5 +1,12 @@
 # Änderungsprotokoll
 
+## 1.0.0 – 14.12.2026
+
+- Erste stabile Ausgabe auf Deutsch und Englisch mit je einem Konzept, einer digital signierbaren Anlage, acht Diagrammen, OSCAL-Katalog, Quellenregister und Anleitung.
+- Deutsche Festlegungen und Risikowerte aus 0.4.0 beibehalten. Alle Kontroll-, Abschnitts-, Risiko- und Quellenkennungen bleiben erhalten. Eine Migration der Kennungen entfällt.
+- Q-OPENWEBUI-002 auf die aktuelle Seite „Users & Auth“ umgestellt. [Prüfstand und Grenzen](dokumentation/PRÜFPROTOKOLL-1.0.0.md) dokumentiert.
+- [Veröffentlichungsstrategie](dokumentation/VERÖFFENTLICHUNGSPROZESS.md) festgelegt. Die Pflege pausiert nach Veröffentlichung.
+
 ## 0.4.0 – 06.10.2026
 
 - Verantwortlichkeiten, zulässige Datenarten, Quellenprüfung, begrenzte Agentenfreigaben, Testplanung und tatsächlich ausgeführte Prüfungen klar voneinander abgegrenzt.

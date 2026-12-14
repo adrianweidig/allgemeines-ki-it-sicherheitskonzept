@@ -1,0 +1,21 @@
+# KI-Informationssicherheitskonzept / AI Information Security Concept
+
+> Public reference v1.0.0, 2026-12-14. Maintenance paused. Two separate scenarios for inference, air-gapped and cloud. No training or fine-tuning. German OSCAL is authoritative. Cite the release, language and stable control or risk ID. Assessments are examples, not operational approvals.
+
+## Deutsch
+
+- [Inhaltsindex](https://raw.githubusercontent.com/adrianweidig/allgemeines-ki-it-sicherheitskonzept/v1.0.0/dokumentation/INHALTSINDEX.md)
+- [Übernahmeleitfaden](https://raw.githubusercontent.com/adrianweidig/allgemeines-ki-it-sicherheitskonzept/v1.0.0/dokumentation/ÜBERNAHMELEITFADEN.md)
+- [Normativer OSCAL-Katalog](https://raw.githubusercontent.com/adrianweidig/allgemeines-ki-it-sicherheitskonzept/v1.0.0/katalog/ki-it-sicherheitskatalog.oscal.json)
+- [Quellenregister](https://raw.githubusercontent.com/adrianweidig/allgemeines-ki-it-sicherheitskonzept/v1.0.0/quellen/quellenregister.json)
+- [Fachkonzept](https://raw.githubusercontent.com/adrianweidig/allgemeines-ki-it-sicherheitskonzept/v1.0.0/konzept/ki-it-sicherheitskonzept.pdf)
+- [Anlage 1](https://raw.githubusercontent.com/adrianweidig/allgemeines-ki-it-sicherheitskonzept/v1.0.0/konzept/anlage-1-nutzerbelehrung.pdf)
+
+## English
+
+- [Guide, control and risk index](https://raw.githubusercontent.com/adrianweidig/allgemeines-ki-it-sicherheitskonzept/v1.0.0/en/README.md)
+- [OSCAL translation](https://raw.githubusercontent.com/adrianweidig/allgemeines-ki-it-sicherheitskonzept/v1.0.0/en/ai-security-catalog.oscal.json)
+- [Source register](https://raw.githubusercontent.com/adrianweidig/allgemeines-ki-it-sicherheitskonzept/v1.0.0/en/sources.json)
+- [AI information security concept](https://raw.githubusercontent.com/adrianweidig/allgemeines-ki-it-sicherheitskonzept/v1.0.0/en/ai-information-security-concept.pdf)
+- [Annex 1](https://raw.githubusercontent.com/adrianweidig/allgemeines-ki-it-sicherheitskonzept/v1.0.0/en/annex-1-user-briefing.pdf)
+- [Verification and limitations](https://raw.githubusercontent.com/adrianweidig/allgemeines-ki-it-sicherheitskonzept/v1.0.0/dokumentation/PRÜFPROTOKOLL-1.0.0.md)

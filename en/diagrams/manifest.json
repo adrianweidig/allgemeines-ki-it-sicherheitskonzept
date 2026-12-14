@@ -1,0 +1,80 @@
+{
+  "format": "PlantUML",
+  "plantuml_version": "1.2026.6",
+  "plantuml_sha256": "89948f14c93756c7a3fb7b69078ff37e8489fd79dd430c582b931e2f65358690",
+  "auflösung_png_dpi": 180,
+  "diagramme": [
+    {
+      "name": "umgebungsuebersicht",
+      "quelle": "en/diagrams/umgebungsuebersicht.puml",
+      "quelle_sha256": "cc8a5e38ba1f6f663925e51db7e91cdc7fc651c3ecdf1027907ee08ac0cc39e0",
+      "png": "en/media/umgebungsuebersicht.png",
+      "png_sha256": "cee52b268a703e02064b9fcb1b7b1c818730c9ec52cbd202a1355657744b4a54",
+      "svg": "en/media/umgebungsuebersicht.svg",
+      "svg_sha256": "ecae338b1b26db2f0308cf2a1783f5607326bacf9aeff2a5c21329736900e0bd"
+    },
+    {
+      "name": "architektur",
+      "quelle": "en/diagrams/architektur.puml",
+      "quelle_sha256": "5ba46a9feb9a1c6cce564893a1019dff6e97f76a9ff2471844a164987ff7120f",
+      "png": "en/media/architektur.png",
+      "png_sha256": "d94e4089f880e7cf7d176e7daa2768cb87bdf0a4a57ff7a6d20c974fadaf8d9a",
+      "svg": "en/media/architektur.svg",
+      "svg_sha256": "6eb052eb13e1a5354f9648524c8fbc1cecb5abe7a06335c932486b010e5befb1"
+    },
+    {
+      "name": "architektur-cloud",
+      "quelle": "en/diagrams/architektur-cloud.puml",
+      "quelle_sha256": "8f29c4449819d09502df46a493f49c32222b2f01bb664fd63269b2527a9f104c",
+      "png": "en/media/architektur-cloud.png",
+      "png_sha256": "21b5775f67d23e19039b5e63df4a9f8dcf2f838510bbca67bbe47a1ec0bba4e1",
+      "svg": "en/media/architektur-cloud.svg",
+      "svg_sha256": "79c3ac8cddaa9d54f1296fbbe26aea2758d95e8858b9c4bc728375d910342922"
+    },
+    {
+      "name": "artefaktimport",
+      "quelle": "en/diagrams/artefaktimport.puml",
+      "quelle_sha256": "b10c7398c00e4946f9d53b0e66b98308ee5ad1af92fe9c8f26ec55b7f96da7dd",
+      "png": "en/media/artefaktimport.png",
+      "png_sha256": "85c66fbd754cf09c5ec6147ec4573df8f7609f67ce9b061a5175449602f5a6bf",
+      "svg": "en/media/artefaktimport.svg",
+      "svg_sha256": "a53557acf4ae361b500b2999162f90c0976daa399610248205cbbc43efd68864"
+    },
+    {
+      "name": "risikobewertung",
+      "quelle": "en/diagrams/risikobewertung.puml",
+      "quelle_sha256": "4934ef04bd6e8f906e08bcd6509148079fcdac54594cc087980278936fbd3082",
+      "png": "en/media/risikobewertung.png",
+      "png_sha256": "3386ecd550616f4a4e7521817d69c90ed3947aabf14f79f31eec1287d00e3353",
+      "svg": "en/media/risikobewertung.svg",
+      "svg_sha256": "11908d6f8250afd31bcdf4ce67214c941bd27e32f11fb2bf1c59137a0bb2361f"
+    },
+    {
+      "name": "risikomatrix",
+      "quelle": "en/diagrams/risikomatrix.puml",
+      "quelle_sha256": "0bf4be1cc130787998a07d2de4ca3651d03ea52922ec885555248a0f82e88ea5",
+      "png": "en/media/risikomatrix.png",
+      "png_sha256": "e5bd9b94d0e4c9222e4274a3d956145d478b36edd0fad9bc439bef51f6454f33",
+      "svg": "en/media/risikomatrix.svg",
+      "svg_sha256": "e3b9596a07fb7109e4fcb39af7dd66e23fbe48dbba13da534e7b29d09e59057d"
+    },
+    {
+      "name": "rag-datenfluss",
+      "quelle": "en/diagrams/rag-datenfluss.puml",
+      "quelle_sha256": "2b0a1ab501e82bc0784529ecc0a3371f1ea4153103381239e6cd71a5e1058bda",
+      "png": "en/media/rag-datenfluss.png",
+      "png_sha256": "d357982cf4c5878e59e95be2f7893bfdf1b2135ec0a43e8f0a45f9713552ffd2",
+      "svg": "en/media/rag-datenfluss.svg",
+      "svg_sha256": "728f51ce66f5e9fe445b3c3470518488b931fc41df7373288289e4a8ac5b48d9"
+    },
+    {
+      "name": "agentische-werkzeugnutzung",
+      "quelle": "en/diagrams/agentische-werkzeugnutzung.puml",
+      "quelle_sha256": "733f35318afb3eb40c5a3c9295d88d002ec9512fb3b28cddb499cd7d5fa0eb19",
+      "png": "en/media/agentische-werkzeugnutzung.png",
+      "png_sha256": "98ca8c8bf46e45b9e0de424e78784973ea3e38c39fc2759b34897d4a29c25487",
+      "svg": "en/media/agentische-werkzeugnutzung.svg",
+      "svg_sha256": "f0e601e33e9972cd5b5e2b3ad08dd2324664a092b53d50a094b6f67f1673fe46"
+    }
+  ]
+}

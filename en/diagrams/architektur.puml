@@ -1,0 +1,37 @@
+@startuml
+skinparam dpi 180
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #17324D
+skinparam ArrowColor #536D82
+skinparam ArrowFontSize 12
+skinparam ArrowThickness 1.5
+skinparam roundCorner 12
+skinparam nodesep 24
+skinparam ranksep 26
+skinparam rectangle {
+  BackgroundColor #F2F6FA
+  BorderColor #738A9E
+}
+skinparam package {
+  BackgroundColor #F7FAFC
+  BorderColor #738A9E
+}
+rectangle "<b>Files outside the environment</b>\nModels and required data" as eingang #EAF2F8
+rectangle "<b>Existing transfer procedure</b>\nControlled file import" as schleuse #FFF4DC
+package "Air-gapped environment · no internet access" {
+ rectangle "<b>AI applications</b>\nChat and project assistant\nIndividual user permissions" as app
+ rectangle "<b>Internal model service</b>\nApproved models\nNo external fallback" as model #E5F3F1
+ rectangle "<b>Internal document processing</b>\nPreparation and retrieval\nSource permissions apply" as daten
+ app -down-> model : Request and context
+ daten -up-> app : authorised excerpts
+}
+eingang -down-> schleuse
+schleuse ..> daten : file transfer
+note bottom of daten
+Dashed line: file transfer,
+no network connection
+end note
+@enduml

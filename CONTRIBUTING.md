@@ -31,4 +31,6 @@ Nach der Erzeugung müssen DOCX und PDF technisch geöffnet, sämtliche PDF-Seit
 
 ## Pull Request
 
-Der Pull Request erläutert Zweck, betroffene Kontroll-IDs, neue oder geänderte Quellen, Prüfergebnisse und mögliche Auswirkungen auf die Dokumentversion. Eine Änderung gilt erst nach erfolgreicher Automatisierung und fachlicher Prüfung als übernahmefähig.
+Die Pflege ruht seit dem 14.12.2026. Die folgenden Hinweise gelten bei einer Wiederaufnahme.
+
+Der Pull Request erläutert Zweck, betroffene Kontroll-IDs, neue oder geänderte Quellen, Prüfergebnisse und mögliche Auswirkungen auf die Dokumentversion. Eine Änderung gilt erst nach erfolgreicher lokaler Validierung und fachlicher Prüfung als übernahmefähig.

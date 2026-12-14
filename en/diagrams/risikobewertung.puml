@@ -1,0 +1,31 @@
+@startuml
+skinparam dpi 180
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #17324D
+skinparam ArrowColor #536D82
+skinparam ArrowFontColor #334E64
+skinparam ArrowFontSize 13
+skinparam ArrowThickness 1.5
+skinparam roundCorner 12
+skinparam nodesep 24
+skinparam ranksep 26
+skinparam rectangle {
+  BackgroundColor #F2F6FA
+  BorderColor #738A9E
+}
+rectangle "<color:#FFFFFF><b>01  Define the AI scenario</b></color>\n<color:#FFFFFF>Cause · information affected · consequences</color>" as szenario #17324D
+rectangle "<b>02  Assess initial risk</b>\nFrequency × impact" as ausgang
+rectangle "<b>03  Account for controls</b>\nApply AI-specific safeguards\nAssess residual risk" as massnahmen #E5F3F1
+card "<b>Is residual risk acceptable?</b>\nDecision within delegated authority" as entscheidung #FFF4DC
+rectangle "<b>Restrict the affected AI feature</b>\nTreat and reassess the risk" as behandlung #FCECEE
+rectangle "<color:#FFFFFF><b>04  Update the assessment</b></color>\n<color:#FFFFFF>When circumstances change or new facts emerge</color>" as nachhalten #17324D
+szenario -down-> ausgang
+ausgang -down-> massnahmen
+massnahmen -down-> entscheidung
+entscheidung -right-> behandlung : no
+entscheidung -down-> nachhalten : yes
+behandlung -up-> massnahmen
+@enduml

@@ -1,9 +1,9 @@
 {
   "$schema": "../schemata/quellenregister.schema.json",
   "schema_version": "1.0.0",
-  "projektversion": "0.4.0",
+  "projektversion": "1.0.0",
   "dokumentstatus": "ÖFFENTLICH – organisationsneutrale Referenzvorlage",
-  "stichtag": "2026-10-06",
+  "stichtag": "2026-12-14",
   "zitierregel": "Nummerierte Kurzverweise im Fachtext. Vollständige bibliografische Angaben und öffentliche Links ausschließlich im Quellenverzeichnis. Quellen-IDs bleiben im Katalog und Register stabil.",
   "quellen": [
     {
@@ -365,7 +365,7 @@
       "aktualitätsstatus": "geprüft",
       "vorgänger": null,
       "nachfolger": null,
-      "wiedervorlage_am": "2026-12-01",
+      "wiedervorlage_am": "2027-03-14",
       "verwendete_fundstellen": [
         {
           "fundstelle": "Art. 2–4",
@@ -588,7 +588,7 @@
       "aktualitätsstatus": "geprüft",
       "vorgänger": null,
       "nachfolger": null,
-      "wiedervorlage_am": "2026-12-01",
+      "wiedervorlage_am": "2027-03-14",
       "verwendete_fundstellen": [
         {
           "fundstelle": "Taxonomie der Angriffe und Abhilfen",
@@ -621,7 +621,7 @@
       "aktualitätsstatus": "geprüft",
       "vorgänger": null,
       "nachfolger": null,
-      "wiedervorlage_am": "2026-12-01",
+      "wiedervorlage_am": "2027-03-14",
       "verwendete_fundstellen": [
         {
           "fundstelle": "Multilayer framework und good practices",
@@ -651,7 +651,7 @@
       "aktualitätsstatus": "geprüft",
       "vorgänger": null,
       "nachfolger": null,
-      "wiedervorlage_am": "2026-12-01",
+      "wiedervorlage_am": "2027-03-14",
       "verwendete_fundstellen": [
         {
           "fundstelle": "Secure design, development, deployment, operation and maintenance",
@@ -686,7 +686,7 @@
       "aktualitätsstatus": "geprüft",
       "vorgänger": null,
       "nachfolger": null,
-      "wiedervorlage_am": "2026-12-01",
+      "wiedervorlage_am": "2027-03-14",
       "verwendete_fundstellen": [
         {
           "fundstelle": "LLM Top 10 2025",
@@ -725,7 +725,7 @@
       "aktualitätsstatus": "geprüft",
       "vorgänger": null,
       "nachfolger": null,
-      "wiedervorlage_am": "2026-12-01",
+      "wiedervorlage_am": "2027-03-14",
       "verwendete_fundstellen": [
         {
           "fundstelle": "Tactics and techniques",
@@ -757,7 +757,7 @@
       "aktualitätsstatus": "geprüft",
       "vorgänger": null,
       "nachfolger": null,
-      "wiedervorlage_am": "2026-12-01",
+      "wiedervorlage_am": "2027-03-14",
       "verwendete_fundstellen": [
         {
           "fundstelle": "NetworkPolicySpec, ingress und egress",
@@ -787,7 +787,7 @@
       "aktualitätsstatus": "geprüft",
       "vorgänger": null,
       "nachfolger": null,
-      "wiedervorlage_am": "2026-12-01",
+      "wiedervorlage_am": "2027-03-14",
       "verwendete_fundstellen": [
         {
           "fundstelle": "Rootless mode",
@@ -817,7 +817,7 @@
       "aktualitätsstatus": "geprüft",
       "vorgänger": null,
       "nachfolger": null,
-      "wiedervorlage_am": "2026-12-01",
+      "wiedervorlage_am": "2027-03-14",
       "verwendete_fundstellen": [
         {
           "fundstelle": "Network management und network create",
@@ -847,7 +847,7 @@
       "aktualitätsstatus": "geprüft",
       "vorgänger": null,
       "nachfolger": null,
-      "wiedervorlage_am": "2026-12-01",
+      "wiedervorlage_am": "2027-03-14",
       "verwendete_fundstellen": [
         {
           "fundstelle": "Local access",
@@ -879,7 +879,7 @@
       "aktualitätsstatus": "geprüft",
       "vorgänger": null,
       "nachfolger": null,
-      "wiedervorlage_am": "2026-12-01",
+      "wiedervorlage_am": "2027-03-14",
       "verwendete_fundstellen": [
         {
           "fundstelle": "Security und API server",
@@ -912,7 +912,7 @@
       "aktualitätsstatus": "geprüft",
       "vorgänger": null,
       "nachfolger": null,
-      "wiedervorlage_am": "2026-12-01",
+      "wiedervorlage_am": "2027-03-14",
       "verwendete_fundstellen": [
         {
           "fundstelle": "Connection to OpenAI-compatible providers",
@@ -926,16 +926,16 @@
     {
       "id": "Q-OPENWEBUI-002",
       "oscal_uuid": "7353551e-25ec-5bc5-8aa2-dd855684c407",
-      "titel": "API Endpoints",
+      "titel": "Users & Auth",
       "herausgeber": "Open WebUI",
       "dokumentart": "Offizielle Produktdokumentation",
       "fassung": "Online-Dokumentation",
-      "stand": "Abrufstand 02.09.2026",
+      "stand": "Abrufstand 14.12.2026",
       "veröffentlichungsdatum": null,
       "gültigkeitsdatum": null,
-      "öffentliche_url": "https://docs.openwebui.com/reference/api-endpoints/",
-      "abrufdatum": "2026-09-02",
-      "letzte_inhaltsprüfung": "2026-09-02",
+      "öffentliche_url": "https://docs.openwebui.com/reference/api/users",
+      "abrufdatum": "2026-12-14",
+      "letzte_inhaltsprüfung": "2026-12-14",
       "lokale_fassung": null,
       "seitenzahl": null,
       "geltungsbereich": "Authentisierung der lokalen Chat-Oberfläche",
@@ -944,10 +944,10 @@
       "aktualitätsstatus": "geprüft",
       "vorgänger": null,
       "nachfolger": null,
-      "wiedervorlage_am": "2026-12-01",
+      "wiedervorlage_am": "2027-03-14",
       "verwendete_fundstellen": [
         {
-          "fundstelle": "Authentication und API endpoints",
+          "fundstelle": "Sign in and API keys",
           "aussage": "Authentisierte Nutzung lokaler Open-WebUI-Schnittstellen."
         }
       ],
@@ -1010,7 +1010,7 @@
       "aktualitätsstatus": "geprüft",
       "vorgänger": null,
       "nachfolger": null,
-      "wiedervorlage_am": "2026-12-01",
+      "wiedervorlage_am": "2027-03-14",
       "verwendete_fundstellen": [
         {
           "fundstelle": "Local models und provider configuration",
@@ -1076,7 +1076,7 @@
       "aktualitätsstatus": "geprüft",
       "vorgänger": null,
       "nachfolger": null,
-      "wiedervorlage_am": "2026-12-01",
+      "wiedervorlage_am": "2027-03-14",
       "verwendete_fundstellen": [
         {
           "fundstelle": "Begriffsdefinition Akkreditierung",
@@ -1106,7 +1106,7 @@
       "aktualitätsstatus": "geprüft",
       "vorgänger": null,
       "nachfolger": null,
-      "wiedervorlage_am": "2026-12-01",
+      "wiedervorlage_am": "2027-03-14",
       "verwendete_fundstellen": [
         {
           "fundstelle": "Anwendungsbezogen zu prüfende Vorschriften",
@@ -1136,7 +1136,7 @@
       "aktualitätsstatus": "geprüft",
       "vorgänger": null,
       "nachfolger": null,
-      "wiedervorlage_am": "2026-12-01",
+      "wiedervorlage_am": "2027-03-14",
       "verwendete_fundstellen": [
         {
           "fundstelle": "§ 4",
@@ -1169,7 +1169,7 @@
       "aktualitätsstatus": "geprüft",
       "vorgänger": null,
       "nachfolger": null,
-      "wiedervorlage_am": "2026-12-01",
+      "wiedervorlage_am": "2027-03-14",
       "verwendete_fundstellen": [
         {
           "fundstelle": "Allgemeine Einstufungs- und Handhabungsregeln",
@@ -1202,7 +1202,7 @@
       "aktualitätsstatus": "geprüft",
       "vorgänger": null,
       "nachfolger": null,
-      "wiedervorlage_am": "2026-12-01",
+      "wiedervorlage_am": "2027-01-14",
       "verwendete_fundstellen": [
         {
           "fundstelle": "Öffentliche Titelseite, Abstract und Metadaten",
@@ -1234,7 +1234,7 @@
       "aktualitätsstatus": "geprüft",
       "vorgänger": null,
       "nachfolger": null,
-      "wiedervorlage_am": "2026-12-01",
+      "wiedervorlage_am": "2027-01-14",
       "verwendete_fundstellen": [
         {
           "fundstelle": "Öffentliche Titelseite, Abstract und Metadaten",
@@ -1264,7 +1264,7 @@
       "aktualitätsstatus": "geprüft",
       "vorgänger": null,
       "nachfolger": null,
-      "wiedervorlage_am": "2026-12-01",
+      "wiedervorlage_am": "2027-01-14",
       "verwendete_fundstellen": [
         {
           "fundstelle": "Öffentliche Titelseite, Abstract und Metadaten",
@@ -1294,7 +1294,7 @@
       "aktualitätsstatus": "geprüft",
       "vorgänger": null,
       "nachfolger": null,
-      "wiedervorlage_am": "2026-12-01",
+      "wiedervorlage_am": "2027-01-14",
       "verwendete_fundstellen": [
         {
           "fundstelle": "Öffentliche Titelseite, Abstract und Metadaten",
@@ -1324,7 +1324,7 @@
       "aktualitätsstatus": "geprüft",
       "vorgänger": null,
       "nachfolger": null,
-      "wiedervorlage_am": "2026-12-01",
+      "wiedervorlage_am": "2027-01-14",
       "verwendete_fundstellen": [
         {
           "fundstelle": "Öffentliche Titelseite, Abstract und Metadaten",
@@ -1354,7 +1354,7 @@
       "aktualitätsstatus": "geprüft",
       "vorgänger": null,
       "nachfolger": null,
-      "wiedervorlage_am": "2026-12-01",
+      "wiedervorlage_am": "2027-01-14",
       "verwendete_fundstellen": [
         {
           "fundstelle": "Öffentliche Titelseite, Abstract und Metadaten",
@@ -1388,7 +1388,7 @@
       "aktualitätsstatus": "geprüft",
       "vorgänger": null,
       "nachfolger": null,
-      "wiedervorlage_am": "2026-12-01",
+      "wiedervorlage_am": "2027-01-14",
       "verwendete_fundstellen": [
         {
           "fundstelle": "Öffentliche Titelseite, Abstract und Metadaten",
@@ -1418,7 +1418,7 @@
       "aktualitätsstatus": "geprüft",
       "vorgänger": null,
       "nachfolger": null,
-      "wiedervorlage_am": "2026-12-01",
+      "wiedervorlage_am": "2027-01-14",
       "verwendete_fundstellen": [
         {
           "fundstelle": "Öffentliche Titelseite, Abstract und Metadaten",

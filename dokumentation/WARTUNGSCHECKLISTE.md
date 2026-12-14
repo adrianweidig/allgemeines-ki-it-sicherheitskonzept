@@ -29,9 +29,9 @@
 
 - [ ] Passende Lizenz für das Gesamtwerk nach Prüfung der übernommenen und abgeleiteten Inhalte festlegen.
 - [ ] Privaten Sicherheitskontakt beziehungsweise GitHub Private Vulnerability Reporting einrichten.
-- [ ] Branch Protection nach dem ersten stabilen grünen CI-Lauf aktivieren.
+- [ ] Branch Protection bei Wiederaufnahme der Pflege aktivieren.
 - [ ] Erforderliche Überprüfungen, Statusprüfungen und Administrationsausnahmen für `main` festlegen.
-- [ ] Strategie für Tags und GitHub Releases vor der ersten echten Veröffentlichung beschließen.
+- [x] [Veröffentlichungsstrategie für v1.0.0](VERÖFFENTLICHUNGSPROZESS.md) festgelegt.
 
 ## Manuelle Fachprüfung
 

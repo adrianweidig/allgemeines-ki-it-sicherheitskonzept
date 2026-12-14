@@ -1,0 +1,49 @@
+@startuml
+skinparam dpi 180
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #17324D
+skinparam ArrowColor #536D82
+skinparam ArrowFontColor #334E64
+skinparam ArrowFontSize 12
+skinparam ArrowThickness 1.5
+skinparam roundCorner 12
+skinparam nodesep 24
+skinparam ranksep 24
+skinparam rectangle {
+  BackgroundColor #F2F6FA
+  BorderColor #738A9E
+  BorderThickness 1
+}
+skinparam card {
+  BackgroundColor #FFF4DC
+  BorderColor #A87318
+  BorderThickness 1.3
+}
+skinparam database {
+  BackgroundColor #E5F3F1
+  BorderColor #247B76
+}
+rectangle "<color:#FFFFFF><b>01  Project assistant proposes an action</b></color>\n<color:#FFFFFF>Default approval per action, including reads</color>" as vorschlag #17324D
+card "<b>Within the task and the user's permissions?</b>" as grenzen
+rectangle "<color:#9C3038><b>Block action</b></color>" as blockieren #FCECEE
+card "<b>Does this action need a specific decision?</b>\nAssess impact and authority" as wirkung
+rectangle "<b>02a  Approve this action</b>\nDecision by an authorised person" as einzeln #FFF4DC
+rectangle "<b>02b  Check project approval</b>\nAction type explicitly approved?\nIf so, apply the project profile\nOtherwise seek individual approval" as projekt #EAF2F8
+card "<b>Has approval been granted?</b>" as genehmigt
+rectangle "<color:#9C3038><b>Block action</b></color>" as ablehnen #FCECEE
+rectangle "<b>03  Run in the user session</b>\nUse the signed-in user's permissions\nProject approval grants no extra rights" as ausfuehren #E5F3F1
+rectangle "<color:#FFFFFF><b>04  Review and adopt the result</b></color>\n<color:#FFFFFF>An authorised person decides</color>\n<color:#FFFFFF>on formal use and release</color>" as uebernahme #086B68
+vorschlag -down-> grenzen
+grenzen -right-> blockieren : no
+grenzen -down-> wirkung : yes
+wirkung -down-> einzeln : yes
+wirkung -down-> projekt : no
+einzeln -down-> genehmigt
+projekt -down-> genehmigt
+genehmigt -right-> ablehnen : no
+genehmigt -down-> ausfuehren : yes
+ausfuehren -down-> uebernahme
+@enduml

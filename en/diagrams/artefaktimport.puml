@@ -1,0 +1,33 @@
+@startuml
+skinparam dpi 180
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #17324D
+skinparam ArrowColor #536D82
+skinparam ArrowFontSize 12
+skinparam ArrowThickness 1.5
+skinparam roundCorner 12
+skinparam nodesep 24
+skinparam ranksep 26
+skinparam rectangle {
+  BackgroundColor #F2F6FA
+  BorderColor #738A9E
+}
+skinparam package {
+  BackgroundColor #F7FAFC
+  BorderColor #738A9E
+}
+rectangle "<b>Local model</b>\nExisting file import procedure\nVerify origin and integrity" as lokal
+rectangle "<b>Cloud model</b>\nCheck the approved service\nand permitted features" as cloud
+rectangle "<b>Test functionality and security</b>\nQuality of results · context · access limits" as test #E5F3F1
+card "<b>Model version approved?</b>" as freigabe #FFF4DC
+rectangle "<b>Deploy</b>\nRecord model and configuration" as betrieb #E5F3F1
+rectangle "<b>Keep blocked</b>\nResolve discrepancies" as sperre #FCECEE
+lokal -down-> test
+cloud -down-> test
+test -down-> freigabe
+freigabe -down-> betrieb : yes
+freigabe -right-> sperre : no
+@enduml

@@ -1,0 +1,38 @@
+@startuml
+skinparam dpi 180
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #17324D
+skinparam ArrowColor #536D82
+skinparam ArrowFontSize 12
+skinparam ArrowThickness 1.5
+skinparam roundCorner 12
+skinparam nodesep 24
+skinparam ranksep 26
+skinparam rectangle {
+  BackgroundColor #F2F6FA
+  BorderColor #738A9E
+}
+skinparam package {
+  BackgroundColor #F7FAFC
+  BorderColor #738A9E
+}
+rectangle "<b>Common AI uses</b>\nChat · knowledge retrieval · project assistance\nData selection · permissions · review of results" as nutzung #E5F3F1
+package "Air-gapped scenario" {
+ rectangle "<b>Internal processing</b>\nApplications, documents and models\nNo internet connection" as intern
+}
+package "Cloud scenario" {
+ rectangle "<b>Internal applications</b>\nDocuments and permission checks\nSelect permitted context" as auswahl
+ rectangle "<b>Approved provider</b>\nModel processing\nNo training on customer content" as cloud #EAF2F8
+ auswahl <-down-> cloud : Request / result
+}
+nutzung -down-> intern
+nutzung -down-> auswahl
+intern -[hidden]right-> auswahl
+note bottom of intern
+No automatic switching
+between scenarios
+end note
+@enduml

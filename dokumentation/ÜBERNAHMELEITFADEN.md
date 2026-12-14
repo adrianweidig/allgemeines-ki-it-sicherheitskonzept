@@ -1,5 +1,24 @@
 # Organisationsspezifische Übernahme
 
+[English guide](../en/README.md) · [Zum Konzept](../konzept/ki-it-sicherheitskonzept.pdf) · [Zur Nutzerbelehrung](../konzept/anlage-1-nutzerbelehrung.pdf)
+
+## Vom Anwendungsfall zur Entscheidung
+
+**Beispiel Wissenssuche** · Ein Team möchte Fragen zu freigegebenen Handbüchern stellen. Klären Sie anhand von Kapitel 4, ob die Verarbeitung vollständig intern bleibt oder ob Auszüge an einen Anbieter gehen. Im zweiten Fall prüfen Sie zusätzlich die Freigabe nach KI-EXT-001.
+
+| Schritt | Entscheidung im Beispiel | Fundstelle |
+|---|---|---|
+| Auswahl | Welche Handbücher sind aktuell und für diesen Zweck freigegeben? | KI-RAG-001 |
+| Zugriff | Welche Abschnitte darf die anfragende Person sehen? Was passiert nach Rechteentzug? | R-03, KI-RAG-002 |
+| Löschung | Was geschieht mit Suchvektoren, Zwischenspeichern und Sicherungen? | KI-RAG-003 |
+| Übernahme | Wer prüft die Antwort anhand der angegebenen Textstellen? | KI-OUT-001 |
+
+Halten Sie die Entscheidung und das verbleibende Risiko im bestehenden internen Verfahren fest. Für eine andere Funktion wählen Sie über den [Inhaltsindex](INHALTSINDEX.md) die zugehörigen Kennungen.
+
+## Anlage 1 ausfüllen
+
+Öffnen Sie die leere PDF-Datei in einer Anwendung mit Unterstützung für digitale Signaturen. Tragen Sie nach der Belehrung Name, Organisationseinheit, Ort und Datum ein. Prüfen Sie die Angaben vor dem Signieren. Das Signaturfeld sperrt bei unterstützter Signatur alle Felder. Bewahren Sie das ausgefüllte Exemplar ausschließlich intern auf.
+
 ## Schutzgrenze
 
 Die öffentliche Referenz bleibt frei von Betriebs- und Organisationsdaten. Anpassungen erfolgen ausschließlich in einer getrennten geschützten Fassung. Dort werden Dokumentstatus, Schutzkennzeichnung, Ablage und Empfängerkreis durch die befugten Stellen festgelegt. Der öffentliche Generator akzeptiert absichtlich nur den öffentlichen Referenzstatus. Eine betriebliche Ableitung benötigt eine dazu passende eigene Kennzeichnungsprüfung.
@@ -29,4 +48,4 @@ Der Trainingsausschluss bezieht sich auf die betriebliche Nutzung und auf die Ve
 
 Normative Änderungen erfolgen im OSCAL-Katalog. Kontroll- und Quellenkennungen bleiben stabil. Der [Inhaltsindex](INHALTSINDEX.md) führt zur aktuellen Zuordnung. Historische Praxisprüfungen dokumentieren frühere Entscheidungen und ersetzen keine aktuelle Prüfung.
 
-PlantUML-Quellen, SVG, PNG und Diagrammmanifest werden gemeinsam gepflegt. Nach Diagrammänderungen werden zuerst die Abbildungen, dann die DOCX-Dateien und daraus die PDF-Dateien erzeugt. Die Befehle stehen in der [README](../README.md), die Gestaltung in den [Layoutregeln](LAYOUTREGELN.md). Jede Seite und die Formularfelder der Belehrung werden vor der Freigabe geprüft.
+PlantUML-Quellen, SVG, PNG und Diagrammmanifest werden gemeinsam gepflegt. Nach Diagrammänderungen werden zuerst die Abbildungen, dann die DOCX-Dateien und daraus die PDF-Dateien erzeugt. Die Befehle stehen in der [Prüfanleitung](CI_CD.md), die Gestaltung in den [Layoutregeln](LAYOUTREGELN.md). Jede Seite und die Formularfelder der Belehrung werden vor der Freigabe geprüft.

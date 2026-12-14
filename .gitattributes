@@ -11,3 +11,7 @@
 
 # Die unveränderte offizielle OSCAL-Schemadatei enthält eigene Leerraumkonventionen.
 schemata/oscal-1.1.3/oscal_catalog_schema.json -whitespace
+
+# Release archives contain no CI or scheduled update configuration.
+.github/workflows export-ignore
+.github/dependabot.yml export-ignore

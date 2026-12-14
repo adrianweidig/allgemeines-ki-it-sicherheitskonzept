@@ -1,0 +1,48 @@
+@startuml
+skinparam dpi 180
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #17324D
+skinparam ArrowColor #536D82
+skinparam ArrowFontColor #334E64
+skinparam ArrowFontSize 12
+skinparam ArrowThickness 1.5
+skinparam roundCorner 12
+skinparam nodesep 24
+skinparam ranksep 24
+skinparam rectangle {
+  BackgroundColor #F2F6FA
+  BorderColor #738A9E
+  BorderThickness 1
+}
+skinparam card {
+  BackgroundColor #FFF4DC
+  BorderColor #A87318
+  BorderThickness 1.3
+}
+skinparam database {
+  BackgroundColor #E5F3F1
+  BorderColor #247B76
+}
+rectangle "<color:#8A5413><b>Approved knowledge retrieval</b></color>\n<color:#8A5413>Protected document processing</color>" as freigabe #FFF4DC
+rectangle "<b>01  Submit documents deliberately</b>\nUsers submit approved documents\nNo automatic ingestion of personal chats" as ablage #EAF2F8
+card "<b>Purpose and source permissions clear?</b>" as aufnahme
+rectangle "<color:#9C3038><b>Exclude from</b></color>\n<color:#9C3038>retrieval</color>" as ablehnen #FCECEE
+rectangle "<b>02  Prepare documents</b>\nText extraction · embeddings\nPreserve origin and permissions for all derivatives" as aufbereitung #E5F3F1
+database "<b>03  Search authorised content</b>\nCheck current permissions on every query" as suche
+card "<b>Any authorised matches?</b>" as treffer
+rectangle "<color:#9C3038><b>Disclose no content</b></color>" as sperre #FCECEE
+rectangle "<color:#FFFFFF><b>04  Provide an answer</b></color>\n<color:#FFFFFF>Use excerpts authorised for the user and model</color>\n<color:#FFFFFF>Cite sources and specific passages</color>" as antwort #086B68
+rectangle "<b>05  Apply restrictions and deletions</b>\nSources · derivatives · backups" as loeschung
+freigabe -[hidden]down-> ablage
+ablage -down-> aufnahme
+aufnahme -right-> ablehnen : no
+aufnahme -down-> aufbereitung : yes
+aufbereitung -down-> suche
+suche -down-> treffer
+treffer -right-> sperre : no
+treffer -down-> antwort : yes
+antwort -down-> loeschung
+@enduml
